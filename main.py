@@ -20,7 +20,8 @@ def main() -> None:
     assert 1 <= len(LINE) <= 140, len(LINE)
     assert "\n" not in LINE and "\r" not in LINE
     # The note needs both coffees: the claim and the confession.
-    assert LINE.count("coffee") == 2 and LINE.endswith("Love you.")
+    assert LINE.count("coffee") == 2
+    assert LINE.startswith("You're") and LINE.endswith("Love you.")
     output_path = Path("/output/entry.txt")
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(LINE + "\n", encoding="utf-8")
